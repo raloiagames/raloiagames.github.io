@@ -89,7 +89,6 @@ header p{opacity:.7;margin-top:6px;font-size:15px}
 .p5{background:linear-gradient(135deg,#5ac8ff,#2b6fb0)}
 .soon{border:2px dashed #ffffff2a;background:transparent;box-shadow:none;display:grid;place-items:center;min-height:200px;cursor:default;text-align:center;opacity:.6}
 .soon:active{transform:none}
-.ac2soon{cursor:default}.ac2soon:active{transform:none}
 footer{text-align:center;opacity:.4;font-size:12px;margin-top:30px}
 /* player */
 #player{position:fixed;inset:0;background:#000;z-index:10;display:none}
@@ -168,14 +167,14 @@ footer{text-align:center;opacity:.4;font-size:12px;margin-top:30px}
         <p>אמצע החורף ומישהו שם את המזגן על 16 קירור. משימות בבית, שורדים את הקור, מביסים את מר קרחון ומכבים את המזגן.</p>
         <div class="tags"><span class="tag">🧊 3D</span><span class="tag">❄️ הרפתקה</span><span class="tag">🎯 משימות</span><span class="tag">👹 בוס</span></div></div>
     </div>
-    <div class="card ac2soon" id="ac2card">
+    <div class="card" data-g="ac2">
       <div class="art" style="height:170px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 120%,#1e6fb0,#071a2e 70%)">
         <div style="position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e8f6ff,#9fd8ff 45%,#3a8dc8);box-shadow:0 0 0 5px #ffffff55,0 0 40px #9be7ff99"></div>
         <div style="position:absolute;right:14%;top:12%;font-size:58px;filter:drop-shadow(0 0 18px #5ac8ff)">🥶</div>
         <div style="position:absolute;left:10%;top:16%;font-size:22px;opacity:.8">❄️</div><div style="position:absolute;left:24%;bottom:14%;font-size:16px;opacity:.7">❄️</div>
-        <div style="position:absolute;inset:0;display:grid;place-items:center"><div id="ac2ov" style="text-align:center;background:#000b;padding:8px 16px;border-radius:14px;border:1px solid #9be7ff66"><div dir="rtl" style="font-size:12px;letter-spacing:1px;opacity:.85">יוצא היום בשעה <bdi>13:45</bdi> · בעוד</div><div id="ac2cd" style="font:900 30px/1.15 ui-monospace,Menlo,monospace;letter-spacing:2px;color:#bff0ff;text-shadow:0 0 14px #5ac8ff;direction:ltr">--:--:--</div></div></div>
       </div>
-      <div class="info"><h2>תכבו את המזגן 2 <span style="font-size:12px;background:#0e3a5a;border:1px solid #5ac8ff;padding:2px 8px;border-radius:8px;vertical-align:middle" id="ac2badge">בקרוב</span></h2>
+      <div class="play" style="background:linear-gradient(135deg,#5ac8ff,#2b6fb0)">▶</div>
+      <div class="info"><h2>תכבו את המזגן 2 <span style="font-size:12px;background:#2b6fb0;padding:2px 8px;border-radius:8px;vertical-align:middle">חדש!</span></h2>
         <p>זה כבר לא המשחק שהיה… הילד יכול להתפלל שזה יהיה רק מזגן…</p>
         <div class="tags"><span class="tag">🌍 כל העולם</span><span class="tag">🧊 3D</span><span class="tag">🥶 מר קרחון חוזר</span></div></div>
     </div>
@@ -233,14 +232,6 @@ exitB.addEventListener('pointerup',()=>{dr=null;});
 let armT=0;exitB.addEventListener('click',()=>{if(moved){moved=false;return;}if(Date.now()-armT<2500){armT=0;exitB.classList.remove('arm');close();return;}armT=Date.now();exitB.classList.add('arm');setTimeout(()=>{if(Date.now()-armT>=2400)exitB.classList.remove('arm')},2500);});
 window.addEventListener('popstate',close);
 document.querySelectorAll('.card[data-g]').forEach(c=>c.onclick=()=>play(c.dataset.g));
-</script>
-<script>
-(function(){const REL=Date.parse('2026-12-22T11:45:00Z');const c=document.getElementById('ac2card'),cd=document.getElementById('ac2cd'),ov=document.getElementById('ac2ov'),bd=document.getElementById('ac2badge');if(!c)return;
-const p=n=>String(n).padStart(2,'0');
-function unlock(){c.classList.remove('ac2soon');c.dataset.g='ac2';c.onclick=()=>play('ac2');bd.textContent='חדש!';bd.style.background='#2b6fb0';
- ov.dir='rtl';ov.innerHTML='<div style="font-size:30px">▶</div><div style="font-weight:900;font-size:16px;letter-spacing:1px">יצא! לחצו לשחק</div>';ov.style.cursor='pointer'}
-function tick(){const ms=REL-Date.now();if(ms<=0){unlock();return}const s=Math.ceil(ms/1000);cd.textContent=p(Math.floor(s/3600))+':'+p(Math.floor(s%3600/60))+':'+p(s%60);setTimeout(tick,1000-Date.now()%1000||1000)}
-tick()})();
 </script>
 </body>
 </html>
