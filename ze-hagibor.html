@@ -2,6 +2,9 @@
 <html lang="he" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>זה הגיבור</title>
+<meta name="description" content="הדבר הירוק נשך אותך ועכשיו יש לך כוחות. משימות מול סוכני TGK, הפטיש והברקים של האלים, קרב ענק מול ירוק מכני בעיר הרוסה, קרדיטים, ובסוף עולם פתוח עם פשעים לעצור.">
+<meta property="og:title" content="זה הגיבור">
+<meta property="og:description" content="הדבר הירוק נשך אותך ועכשיו יש לך כוחות. משימות מול סוכני TGK, הפטיש והברקים של האלים, קרב ענק מול ירוק מכני בעיר הרוסה, קרדיטים, ובסוף עולם פתוח עם פשעים לעצור.">
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#000;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#fff;-webkit-user-select:none;user-select:none;touch-action:none}
 canvas{display:block}
@@ -31,8 +34,8 @@ canvas{display:block}
 <div id="sub"></div><div id="big"></div><div id="goal"></div><div id="hyp"></div><div id="flash"></div><div id="black"></div>
 <div id="hud"><div id="joyZ"></div><div id="lookZ"></div><div id="joy"><i></i></div>
   <div id="btns"><div class="col"><button id="bUp" class="sm fl">▲</button><button id="bDn" class="sm fl">▼</button><button id="bF" class="sm">תעופה</button><button id="bS" class="sm" style="display:none;font-size:12px;padding:0">הידבקות</button><button id="bR" class="sm">ריצה</button></div><button id="bJ">קפיצה</button><button id="bT">שיגור</button><button id="bM">קסם</button></div><canvas id="mini" width="140" height="140"></canvas></div>
-<div class="ov" id="ovStart"><div><h1>זה הגיבור</h1><p>ערב רגיל ברחוב.<br>עד שמשהו ירוק קופץ מהגג.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button id="bCont" style="display:none;margin:0">המשך מהשמירה</button><button id="bStart" style="margin:0">להתחיל</button></div><div id="saveInfo" style="display:none;font-size:14px;opacity:.8;margin-top:6px"></div><div style="margin-top:14px;display:flex;gap:8px;justify-content:center"><input id="cheatIn" inputmode="numeric" placeholder="קוד…" style="width:120px;padding:10px;border-radius:12px;border:1px solid #ffffff44;background:#1a0c2a;color:#fff;font-size:18px;text-align:center;font-family:inherit"><button id="cheatOk" style="margin:0;padding:10px 16px;font-size:16px">אישור</button></div><div id="cheatMsg" style="margin-top:8px;font-size:14px;min-height:18px"></div><div class="cr">רעיון, סיפור ועיצוב משחק: אריאל ראובן</div></div></div>
-<div class="ov hide" id="ovEnd"><div><h1>ההמשך יבוא…</h1><p>הדבר הירוק עדיין שם בחוץ.</p><button id="bFree">להמשיך לשחק</button><div class="cr">רעיון, סיפור ועיצוב משחק: אריאל ראובן</div></div></div>
+<div class="ov" id="ovStart"><div><h1>זה הגיבור</h1><p>נשיכה אחת, כוחות מטורפים, ועיר שלמה שצריך להציל.<br>סיפור שלם מההתחלה ועד הסוף, ואחריו עולם פתוח.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button id="bCont" style="display:none;margin:0">המשך מהשמירה</button><button id="bStart" style="margin:0">להתחיל</button></div><div id="saveInfo" style="display:none;font-size:14px;opacity:.8;margin-top:6px"></div><div style="margin-top:14px;display:flex;gap:8px;justify-content:center"><input id="cheatIn" inputmode="numeric" placeholder="קוד…" style="width:120px;padding:10px;border-radius:12px;border:1px solid #ffffff44;background:#1a0c2a;color:#fff;font-size:18px;text-align:center;font-family:inherit"><button id="cheatOk" style="margin:0;padding:10px 16px;font-size:16px">אישור</button></div><div id="cheatMsg" style="margin-top:8px;font-size:14px;min-height:18px"></div><div class="cr">רעיון, סיפור ועיצוב משחק: אריאל ראובן</div></div></div>
+<div class="ov hide" id="ovEnd"><div><button id="bFree">להמשיך לשחק</button></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const $=id=>document.getElementById(id),V=(x,y,z)=>new THREE.Vector3(x,y,z),rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
